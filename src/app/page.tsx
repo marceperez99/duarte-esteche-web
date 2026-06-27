@@ -7,24 +7,37 @@ import styles from "./site.module.css";
 const services: { icon: ReactNode; title: string; desc: string }[] = [
   {
     icon: (
-      <path
-        d="M14 13.5 5 22M12.5 8l6.5 6.5M16.5 4 20 7.5l-5.5 5.5L11 9.5zM3 21h7"
-        fill="none"
-      />
+      <>
+        <path d="M14 13.5 5 22" />
+        <path d="m12.5 8 6.5 6.5" />
+        <path d="M16.5 4 20 7.5l-5.5 5.5L11 9.5z" />
+        <path d="M3 21h7" />
+      </>
     ),
     title: "Cobranzas Judiciales y Extrajudiciales",
     desc: "Recuperación efectiva de deudas mediante gestiones extrajudiciales y acciones ante tribunales.",
   },
   {
     icon: (
-      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M9 13h6M9 17h4" />
+      <>
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+        <path d="M14 2v6h6" />
+        <path d="M9 13h6" />
+        <path d="M9 17h4" />
+      </>
     ),
     title: "Contratos y Notificaciones",
     desc: "Redacción, revisión y notificación de contratos con seguridad jurídica en cada acuerdo.",
   },
   {
     icon: (
-      <path d="M12 3v18M7 7h10M5 7l-3 7h6zM19 7l-3 7h6zM8 21h8" />
+      <>
+        <path d="M12 3v18" />
+        <path d="M7 7h10" />
+        <path d="m5 7-3 7h6z" />
+        <path d="m19 7-3 7h6z" />
+        <path d="M8 21h8" />
+      </>
     ),
     title: "Procesos Legales y Judiciales",
     desc: "Representación y patrocinio en juicios civiles, comerciales y administrativos.",
@@ -65,6 +78,24 @@ const services: { icon: ReactNode; title: string; desc: string }[] = [
   },
 ];
 
+const process = [
+  {
+    num: "1",
+    title: "Consulta gratuita",
+    desc: "Analizamos tu situación sin costo y te decimos con honestidad cómo podemos ayudarte.",
+  },
+  {
+    num: "2",
+    title: "Estrategia legal",
+    desc: "Definimos un plan a tu medida, con plazos y objetivos claros para tu caso.",
+  },
+  {
+    num: "3",
+    title: "Representación y seguimiento",
+    desc: "Te representamos con rigor y te mantenemos informado en cada paso del proceso.",
+  },
+];
+
 const whyUs = [
   { num: "01", text: "Experiencia y compromiso con cada caso" },
   { num: "02", text: "Respuesta ágil y personalizada" },
@@ -86,7 +117,7 @@ export default function Home() {
       <section id="hero" className={styles.hero}>
         <div className={styles.heroImgWrap}>
           <Image
-            src="/lady-justice.svg"
+            src="/lady_justice.svg"
             alt="Dama de la justicia con balanza"
             fill
             priority
@@ -94,11 +125,11 @@ export default function Home() {
           />
         </div>
         <div className={styles.heroOverlay} />
+        <div className={styles.heroGlow} aria-hidden="true" />
+        <div className={styles.heroFrame} aria-hidden="true" />
         <div className={styles.heroInner}>
           <div className={styles.heroContent}>
             <div className={styles.eyebrow}>
-              <span className={styles.eyebrowLine} />
-              <span className={styles.eyebrowText}>Estudio Jurídico · Paraguay</span>
               <span className={styles.eyebrowLine} />
             </div>
             <h1 className={styles.heroTitle}>
@@ -107,8 +138,8 @@ export default function Home() {
               <span className={styles.heroTitleSub}>Abogados y Asociados</span>
             </h1>
             <p className={styles.heroLede}>
-              Estudio jurídico con experiencia en cobranzas, contratos, marcas y
-              procesos legales en Paraguay.
+              Estudio jurídico con experiencia en cobranzas, contratos, marcas y procesos legales en
+              Paraguay.
             </p>
             <div className={styles.heroActions}>
               <a href="#contacto" className={styles.btnPrimary}>
@@ -118,14 +149,48 @@ export default function Home() {
                 Conocé Nuestros Servicios
               </a>
             </div>
+            <a href="tel:+595981413214" className={styles.heroPhone}>
+              <svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="var(--accent)"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L20 13l2 5v3a1 1 0 0 1-1 1A17 17 0 0 1 4 5a1 1 0 0 1 1-1z" />
+              </svg>
+              <span>
+                Llamanos: <strong className={styles.heroPhoneStrong}>0981 413 214</strong>
+              </span>
+            </a>
+            <div className={styles.heroAudience}>Para personas y empresas en todo el Paraguay</div>
           </div>
         </div>
+        <a href="#servicios" className={styles.scrollCue} aria-label="Desplazar">
+          <svg
+            width="16"
+            height="24"
+            viewBox="0 0 16 24"
+            fill="none"
+            stroke="var(--accent)"
+            strokeWidth="1.4"
+          >
+            <rect x="1" y="1" width="14" height="22" rx="7" />
+            <path d="M8 6v4" strokeLinecap="round" />
+          </svg>
+        </a>
       </section>
 
       {/* ===== SERVICES ===== */}
       <section id="servicios" className={styles.services}>
+        <div className={styles.servicesWatermark} aria-hidden="true">
+          Lex
+        </div>
         <div className={styles.container}>
-          <div className={styles.sectionHead}>
+          <div className={`${styles.sectionHead} ${styles.reveal}`}>
             <div className={styles.sectionEyebrow}>
               <span className={styles.sectionEyebrowLine} />
               <span className={styles.eyebrowText}>Áreas de Práctica</span>
@@ -133,14 +198,14 @@ export default function Home() {
             </div>
             <h2 className={styles.sectionTitleDark}>Nuestros Servicios</h2>
             <p className={styles.sectionLede}>
-              Asesoramiento integral y representación legal con un enfoque cercano
-              y profesional.
+              Asesoramiento integral y representación legal con un enfoque cercano y profesional.
             </p>
           </div>
           <div className={styles.serviceGrid}>
             {services.map((s) => (
-              <div key={s.title} className={styles.serviceCard}>
+              <div key={s.title} className={`${styles.serviceCard} ${styles.reveal}`}>
                 <svg
+                  className={styles.serviceIcon}
                   width="34"
                   height="34"
                   viewBox="0 0 24 24"
@@ -149,7 +214,6 @@ export default function Home() {
                   strokeWidth="1.4"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  className={styles.serviceIcon}
                 >
                   {s.icon}
                 </svg>
@@ -161,20 +225,49 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ===== WHY US ===== */}
+      {/* ===== CÓMO TRABAJAMOS ===== */}
+      <section id="proceso" className={styles.process}>
+        <div className={styles.processInner}>
+          <div className={`${styles.sectionHead} ${styles.reveal}`}>
+            <div className={styles.sectionEyebrow}>
+              <span className={styles.sectionEyebrowLine} />
+              <span className={styles.eyebrowText}>Cómo Trabajamos</span>
+              <span className={styles.sectionEyebrowLine} />
+            </div>
+            <h2 className={styles.sectionTitleDark}>Un proceso claro, sin incertidumbre</h2>
+            <p className={styles.sectionLede}>
+              Desde la primera consulta hasta la resolución, sabés exactamente qué esperar en cada
+              etapa.
+            </p>
+          </div>
+          <div className={styles.processGrid}>
+            <div className={styles.processLine} aria-hidden="true" />
+            {process.map((p) => (
+              <div key={p.num} className={`${styles.processStep} ${styles.reveal}`}>
+                <div className={styles.processNum}>{p.num}</div>
+                <h3 className={styles.processTitle}>{p.title}</h3>
+                <p className={styles.processDesc}>{p.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ===== WHY US / TRUST ===== */}
       <section className={styles.why}>
+        <div className={styles.whyWatermark} aria-hidden="true">
+          Justitia
+        </div>
         <div className={styles.whyContainer}>
-          <div className={styles.whyHead}>
+          <div className={`${styles.whyHead} ${styles.reveal}`}>
             <div className={styles.sectionEyebrow}>
               <span className={styles.sectionEyebrowLine} />
               <span className={styles.eyebrowText}>Por Qué Elegirnos</span>
               <span className={styles.sectionEyebrowLine} />
             </div>
-            <h2 className={styles.whyTitle}>
-              Compromiso que se traduce en resultados
-            </h2>
+            <h2 className={styles.whyTitle}>Compromiso que se traduce en resultados</h2>
           </div>
-          <div className={styles.whyGrid}>
+          <div className={`${styles.whyPanel} ${styles.reveal}`}>
             {whyUs.map((item, i) => (
               <Fragment key={item.num}>
                 {i > 0 && <div className={styles.whyDivider} />}
@@ -191,21 +284,27 @@ export default function Home() {
       {/* ===== ABOUT ===== */}
       <section id="nosotros" className={styles.about}>
         <div className={styles.aboutGrid}>
-          <div className={styles.aboutImgWrap} aria-hidden="true" />
-          <div className={styles.aboutBody}>
+          <div className={styles.aboutImgWrap}>
+            <div className={styles.aboutFrame} aria-hidden="true" />
+            <div
+              className={styles.aboutImg}
+              role="img"
+              aria-label="Foto: abogados en el escritorio del estudio"
+            />
+          </div>
+          <div className={`${styles.aboutBody} ${styles.reveal}`}>
             <span className={styles.aboutEyebrow}>El Estudio</span>
             <h2 className={styles.aboutTitle}>Quiénes Somos</h2>
             <span className={styles.aboutRule} />
             <p className={styles.aboutText}>
-              Duarte Esteche &amp; Giménez es un estudio jurídico paraguayo
-              dedicado a brindar soluciones legales claras, estratégicas y
-              efectivas. Acompañamos a personas y empresas en cada etapa de sus
-              asuntos legales, con un trato cercano y absoluta confidencialidad.
+              Duarte Esteche &amp; Giménez es un estudio jurídico paraguayo dedicado a brindar
+              soluciones legales claras, estratégicas y efectivas. Acompañamos a personas y empresas
+              en cada etapa de sus asuntos legales, con un trato cercano y absoluta
+              confidencialidad.
             </p>
             <p className={`${styles.aboutText} ${styles.aboutTextLast}`}>
-              Nuestra misión es defender los intereses de quienes confían en
-              nosotros, combinando rigor técnico, ética profesional y un profundo
-              conocimiento del marco legal paraguayo.
+              Nuestra misión es defender los intereses de quienes confían en nosotros, combinando
+              rigor técnico, ética profesional y un profundo conocimiento del marco legal paraguayo.
             </p>
             <div className={styles.aboutStats}>
               {values.map((v) => (
@@ -221,8 +320,11 @@ export default function Home() {
 
       {/* ===== CONTACT ===== */}
       <section id="contacto" className={styles.contact}>
+        <div className={styles.contactWatermark} aria-hidden="true">
+          DDE
+        </div>
         <div className={styles.contactContainer}>
-          <div className={styles.contactHead}>
+          <div className={`${styles.contactHead} ${styles.reveal}`}>
             <div className={styles.sectionEyebrow}>
               <span className={styles.sectionEyebrowLine} />
               <span className={styles.eyebrowText}>Contacto</span>
@@ -230,9 +332,24 @@ export default function Home() {
             </div>
             <h2 className={styles.contactTitle}>¿Necesitás asesoramiento legal?</h2>
             <p className={styles.contactLede}>
-              Escribinos y un profesional del estudio se pondrá en contacto a la
-              brevedad.
+              Escribinos y un profesional del estudio se pondrá en contacto a la brevedad.
             </p>
+            <div className={styles.contactBadge}>
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="var(--accent)"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 2" />
+              </svg>
+              <span className={styles.contactBadgeText}>Respondemos en menos de 24 horas</span>
+            </div>
           </div>
 
           <div className={styles.contactGrid}>
@@ -255,9 +372,7 @@ export default function Home() {
                 </span>
                 <div>
                   <div className={styles.infoLabel}>Email</div>
-                  <div className={styles.infoValue}>
-                    duarteestecheyasoc@gmail.com
-                  </div>
+                  <div className={styles.infoValue}>duarteestecheyasoc@gmail.com</div>
                 </div>
               </div>
               <div className={styles.infoRow}>
@@ -278,7 +393,13 @@ export default function Home() {
                 <div>
                   <div className={styles.infoLabel}>Teléfono</div>
                   <div className={styles.infoValue}>
-                    0981 413 214 · 0981 238 155
+                    <a href="tel:+595981413214" className={styles.infoLink}>
+                      0981 413 214
+                    </a>{" "}
+                    ·{" "}
+                    <a href="tel:+595981238155" className={styles.infoLink}>
+                      0981 238 155
+                    </a>
                   </div>
                 </div>
               </div>
@@ -308,9 +429,7 @@ export default function Home() {
             <div className={styles.footerBrand}>
               <span className={styles.footerMark}>DDE</span>
               <span className={styles.footerBrandText}>
-                <span className={styles.brandName}>
-                  DUARTE ESTECHE &amp; GIMÉNEZ
-                </span>
+                <span className={styles.brandName}>DUARTE ESTECHE &amp; GIMÉNEZ</span>
                 <span className={styles.brandSub}>Abogados y Asociados</span>
               </span>
             </div>
@@ -348,8 +467,8 @@ export default function Home() {
             </div>
           </div>
           <p className={styles.copy}>
-            © 2026 Duarte Esteche &amp; Giménez — Abogados y Asociados. Todos los
-            derechos reservados.
+            © 2026 Duarte Esteche &amp; Giménez — Abogados y Asociados. Todos los derechos
+            reservados.
           </p>
         </div>
       </footer>

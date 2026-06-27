@@ -89,6 +89,24 @@ export default function ContactForm() {
         <button type="submit" className={styles.submit}>
           Enviar Consulta
         </button>
+        <div className={styles.privacyNote}>
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#9AA2B2"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <rect x="4" y="10" width="16" height="11" rx="2" />
+            <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+          </svg>
+          <span className={styles.privacyText}>
+            Tus datos son confidenciales y no se comparten con terceros.
+          </span>
+        </div>
       </div>
     </form>
   );
